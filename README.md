@@ -18,7 +18,7 @@ ArcGIS-Dengue-Map/
   data/
     RJ.json
     complete_combined_datasets.csv
-    rj_weekly_metrics.geojson
+    rj_weekly_metrics.geojson  <-- generated locally, not stored in GitHub if too large
   export_for_arcgis.py
   range_summary_for_arcgis.py
   README.md
@@ -47,6 +47,18 @@ municipio,year,week,cases,humidity,idhm,population,rainfall,temperature
 `data/rj_weekly_metrics.geojson`
 
 This is the GeoJSON that gets made by `export_for_arcgis.py`. This is the file I convert in ArcGIS Pro using `JSON To Features`.
+
+This file can be too large for GitHub, so it is okay if it is not in the repo. If it is missing, I just need to run:
+
+```bash
+python3 export_for_arcgis.py
+```
+
+and the script will recreate it at:
+
+```text
+data/rj_weekly_metrics.geojson
+```
 
 `export_for_arcgis.py`
 
@@ -153,7 +165,9 @@ That still adjusts for population, but it reduces the effect of extreme values.
 
 ## Step 1: Generate The Weekly GeoJSON
 
-Run this on the Mac when I need to recreate the weekly GeoJSON.
+Run this on the Mac when I need to create or recreate the weekly GeoJSON.
+
+This step is required if `data/rj_weekly_metrics.geojson` is not in the repo because the file was too large for GitHub.
 
 From inside the repo folder:
 
@@ -891,4 +905,3 @@ log_cases_100k
 | Humidity | either | `humidity` or `avg_humidity` |
 | Rainfall | either | `rainfall`, `avg_rainfall`, or `sum_rainfall` |
 | Socioeconomic context | either | `idhm` or `avg_idhm` |
-
